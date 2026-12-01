@@ -13,4 +13,7 @@
 /// 展开/折叠切换
 - (void)toggleFold;
 
+/// 从 NSUserDefaults 恢复上次拖动的位置（addSubview 后调用）
+- (void)restorePosition;
+
 @end
