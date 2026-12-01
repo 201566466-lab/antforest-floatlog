@@ -1,0 +1,9 @@
+Package: com.tt.antforestfloatlog
+Name: AntForestFloatLog
+Version: 1.0.0
+Description: 蚂蚁森林收取日志跨 App 常驻悬浮小窗。仅在 SpringBoard 注入，读取支付宝端 AFLogBridge 写入的共享日志快照，只在小窗区域响应触摸。
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.7100), preferenceloader
+Architecture: iphoneos-arm64
+Maintainer: taotao
+Author: taotao

@@ -1,0 +1,65 @@
+name: Build AntForestFloatLog
+
+# 触发方式：手动点 Run workflow，或 push 到任意分支
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  # ─────────────────────────────────────────────
+  # 任务 1：编译支付宝端 dylib（含 AFLogBridge 桥接）
+  # ─────────────────────────────────────────────
+  build-app-dylib:
+    runs-on: macos-14
+    steps:
+      - name: Checkout 源码
+        uses: actions/checkout@v4
+
+      - name: 选择 Xcode（自带 iOS SDK）
+        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: 编译 AntForestPort dylib（arm64 + arm64e 通用包）
+        working-directory: AntForestTrollFools
+        run: |
+          echo "SDK: $(xcrun --sdk iphoneos --show-sdk-path)"
+          make
+          ls -lh build/
+
+      - name: 上传 dylib 成品
+        uses: actions/upload-artifact@v4
+        with:
+          name: AntForestPort-dylibs
+          path: AntForestTrollFools/build/*.dylib
+          if-no-files-found: error
+
+  # ─────────────────────────────────────────────
+  # 任务 2：编译 SpringBoard 悬浮窗 tweak（Theos → .deb）
+  # ─────────────────────────────────────────────
+  build-tweak-deb:
+    runs-on: macos-14
+    steps:
+      - name: Checkout 源码
+        uses: actions/checkout@v4
+
+      - name: 安装 Theos（rootless 工具链）
+        run: |
+          git clone --depth 1 https://github.com/theos/theos.git $HOME/theos
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+          echo "$HOME/theos/bin" >> $GITHUB_PATH
+
+      - name: 安装 dpkg 打包工具
+        run: brew install dpkg
+
+      - name: 编译 tweak 并打包 .deb
+        working-directory: springboard-tweak
+        run: |
+          make package
+          ls -lh packages/
+
+      - name: 上传 .deb 成品
+        uses: actions/upload-artifact@v4
+        with:
+          name: AntForestFloatLog-deb
+          path: springboard-tweak/packages/*.deb
+          if-no-files-found: error
