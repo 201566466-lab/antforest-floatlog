@@ -11,7 +11,7 @@ jobs:
   # 任务 1：编译支付宝端 dylib（含 AFLogBridge 桥接）
   # ─────────────────────────────────────────────
   build-app-dylib:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Checkout 源码
         uses: actions/checkout@v4
@@ -37,7 +37,7 @@ jobs:
   # 任务 2：编译 SpringBoard 悬浮窗 tweak（Theos → .deb）
   # ─────────────────────────────────────────────
   build-tweak-deb:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Checkout 源码
         uses: actions/checkout@v4
